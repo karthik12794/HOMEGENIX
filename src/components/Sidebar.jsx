@@ -308,21 +308,17 @@ export default function Sidebar({
           color: #80c4ff;
         }
 
-        .home-sidebar .sidebar-bottom {
-          width: 100%;
-          flex-shrink: 0;
-          margin-top: 25px;
-        }
-
         /* LOGOUT BUTTON */
         .home-sidebar .sidebar-logout {
           width: 100%;
-          min-height: 49px;
+          min-height: 55px;
+          flex-shrink: 0;
           display: flex;
           align-items: center;
           gap: 12px;
-          padding: 9px 12px;
-          margin-bottom: 15px;
+          padding: 9px 11px;
+          margin-top: 8px;
+          margin-bottom: 0;
           border: 1px solid rgba(255, 115, 130, 0.22);
           border-radius: 12px;
           background: rgba(180, 55, 75, 0.09);
@@ -341,18 +337,24 @@ export default function Sidebar({
         }
 
         .home-sidebar .sidebar-logout-icon {
-          width: 34px;
-          height: 34px;
+          width: 38px;
+          height: 38px;
           flex-shrink: 0;
           display: grid;
           place-items: center;
-          border-radius: 10px;
+          border-radius: 11px;
           background: rgba(230, 75, 95, 0.13);
         }
 
         .home-sidebar .sidebar-logout-text {
           font-size: 12px;
           font-weight: 750;
+        }
+
+        .home-sidebar .sidebar-bottom {
+          width: 100%;
+          flex-shrink: 0;
+          margin-top: 25px;
         }
 
         .home-sidebar .sidebar-promo {
@@ -545,22 +547,27 @@ export default function Sidebar({
                 </button>
               );
             })}
+
+            {/* LOGOUT - AFTER THE LAST MENU ITEM */}
+            <button
+              type="button"
+              className="sidebar-logout"
+              onClick={handleLogout}
+              aria-label="Logout from HOMEGENIX"
+              tabIndex={open ? 0 : -1}
+            >
+              <span className="sidebar-logout-icon">
+                <LogOut size={18} />
+              </span>
+
+              <span className="sidebar-logout-text">
+                Logout
+              </span>
+            </button>
           </nav>
         </div>
 
         <div className="sidebar-bottom">
-          <button
-            type="button"
-            className="sidebar-logout"
-            onClick={handleLogout}
-            tabIndex={open ? 0 : -1}
-          >
-            <span className="sidebar-logout-icon">
-              <LogOut size={18} />
-            </span>
-            <span className="sidebar-logout-text">Logout</span>
-          </button>
-
           <div className="sidebar-promo">
             <div className="sidebar-promo-icon">
               <Sparkles size={18} />
