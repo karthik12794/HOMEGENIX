@@ -22,9 +22,9 @@ export default function Navbar({
   const displayName =
     user?.name || user?.username || "My Account";
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     if (typeof onLogout === "function") {
-      onLogout();
+      await onLogout();
     }
   };
 
@@ -152,8 +152,10 @@ export default function Navbar({
           display: flex;
           align-items: center;
           justify-content: flex-end;
-          gap: 14px;
+          gap: 12px;
           min-width: 0;
+          flex: 1;
+          flex-shrink: 0;
         }
 
         .home-navbar .navbar-mode {
@@ -169,6 +171,7 @@ export default function Navbar({
           font-size: 12px;
           font-weight: 750;
           white-space: nowrap;
+          flex-shrink: 0;
         }
 
         .home-navbar .navbar-mode-indicator {
@@ -184,6 +187,7 @@ export default function Navbar({
           width: 1px;
           height: 33px;
           background: rgba(140, 176, 219, 0.15);
+          flex-shrink: 0;
         }
 
         .home-navbar .navbar-icon-button {
@@ -234,6 +238,7 @@ export default function Navbar({
           white-space: nowrap;
           cursor: pointer;
           transition: 0.2s ease;
+          flex-shrink: 0;
         }
 
         .home-navbar .navbar-switch:hover {
@@ -255,6 +260,7 @@ export default function Navbar({
           color: #dceaff;
           cursor: pointer;
           transition: 0.2s ease;
+          flex-shrink: 0;
         }
 
         .home-navbar .navbar-profile:hover {
@@ -309,16 +315,19 @@ export default function Navbar({
           flex-shrink: 0;
         }
 
+        /* LOGOUT BUTTON */
         .home-navbar .navbar-logout {
           min-height: 48px;
+          min-width: 105px;
+          flex-shrink: 0;
           display: flex;
           align-items: center;
           justify-content: center;
           gap: 9px;
           padding: 0 17px;
-          border: 1px solid rgba(255, 112, 125, 0.25);
+          border: 1px solid rgba(255, 112, 125, 0.4);
           border-radius: 13px;
-          background: rgba(112, 37, 53, 0.22);
+          background: rgba(112, 37, 53, 0.3);
           color: #ffabb5;
           font-size: 12px;
           font-weight: 800;
@@ -335,21 +344,52 @@ export default function Navbar({
           transform: translateY(-1px);
         }
 
-        @media (max-width: 1050px) {
+        .home-navbar .navbar-logout:active {
+          transform: scale(0.96);
+        }
+
+        @media (max-width: 1250px) {
           .home-navbar {
-            padding: 0 20px !important;
+            padding: 0 18px !important;
+            gap: 10px !important;
           }
 
           .home-navbar .navbar-actions {
-            gap: 9px;
+            gap: 8px;
           }
 
           .home-navbar .navbar-mode {
-            padding: 0 12px;
+            padding: 0 10px;
+          }
+
+          .home-navbar .navbar-switch {
+            padding: 0 11px;
+          }
+
+          .home-navbar .navbar-profile {
+            padding-right: 8px;
           }
 
           .home-navbar .navbar-logout {
             padding: 0 12px;
+          }
+        }
+
+        @media (max-width: 950px) {
+          .home-navbar .navbar-mode,
+          .home-navbar .navbar-action-divider,
+          .home-navbar .navbar-switch {
+            display: none;
+          }
+
+          .home-navbar .navbar-profile-details,
+          .home-navbar .navbar-profile-chevron {
+            display: none;
+          }
+
+          .home-navbar .navbar-profile {
+            min-height: 48px;
+            padding: 3px;
           }
         }
 
@@ -394,12 +434,6 @@ export default function Navbar({
             gap: 7px;
           }
 
-          .home-navbar .navbar-mode,
-          .home-navbar .navbar-action-divider,
-          .home-navbar .navbar-switch {
-            display: none;
-          }
-
           .home-navbar .navbar-icon-button {
             width: 39px;
             height: 39px;
@@ -418,13 +452,9 @@ export default function Navbar({
             border-radius: 10px;
           }
 
-          .home-navbar .navbar-profile-details,
-          .home-navbar .navbar-profile-chevron {
-            display: none;
-          }
-
           .home-navbar .navbar-logout {
             width: 39px;
+            min-width: 39px;
             min-height: 39px;
             padding: 0;
             border-radius: 12px;
