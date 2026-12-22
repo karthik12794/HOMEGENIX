@@ -6,6 +6,7 @@ import {
   X,
   ArrowLeftRight,
   ChevronDown,
+  LogOut,
 } from "lucide-react";
 
 export default function Navbar({
@@ -15,10 +16,17 @@ export default function Navbar({
   onNotificationClick,
   onMenuClick,
   onSwitchMode,
+  onLogout,
   sidebarOpen = false,
 }) {
   const displayName =
     user?.name || user?.username || "My Account";
+
+  const handleLogout = () => {
+    if (typeof onLogout === "function") {
+      onLogout();
+    }
+  };
 
   return (
     <>
@@ -28,22 +36,17 @@ export default function Navbar({
           top: 0 !important;
           left: 0 !important;
           z-index: 1000 !important;
-
           width: 100% !important;
           height: 102px !important;
           min-height: 102px !important;
-
           display: flex !important;
           align-items: center !important;
           justify-content: space-between !important;
           gap: 20px !important;
-
           padding: 0 30px !important;
           box-sizing: border-box !important;
-
           background: rgba(8, 17, 33, 0.96) !important;
           border-bottom: 1px solid rgba(135, 179, 231, 0.13) !important;
-
           backdrop-filter: blur(18px);
           -webkit-backdrop-filter: blur(18px);
         }
@@ -66,19 +69,15 @@ export default function Navbar({
           width: 49px;
           height: 49px;
           flex-shrink: 0;
-
           display: grid;
           place-items: center;
-
           border: 1px solid rgba(139, 180, 228, 0.17);
           border-radius: 15px;
-
           background: linear-gradient(
             145deg,
             rgba(33, 57, 88, 0.9),
             rgba(17, 32, 54, 0.9)
           );
-
           color: #b8d7f8;
           cursor: pointer;
           transition: 0.25s ease;
@@ -101,13 +100,10 @@ export default function Navbar({
           width: 50px;
           height: 50px;
           flex-shrink: 0;
-
           display: grid;
           place-items: center;
-
           border-radius: 16px;
           background: linear-gradient(140deg, #42c4f4, #3979ed);
-
           box-shadow: 0 7px 22px rgba(51, 143, 243, 0.3);
         }
 
@@ -166,13 +162,10 @@ export default function Navbar({
           gap: 10px;
           min-height: 43px;
           padding: 0 16px;
-
           border: 1px solid rgba(122, 170, 222, 0.16);
           border-radius: 30px;
-
           background: rgba(26, 47, 74, 0.6);
           color: #b8cce4;
-
           font-size: 12px;
           font-weight: 750;
           white-space: nowrap;
@@ -198,13 +191,10 @@ export default function Navbar({
           width: 48px;
           height: 48px;
           flex-shrink: 0;
-
           display: grid;
           place-items: center;
-
           border: 1px solid rgba(139, 180, 228, 0.16);
           border-radius: 14px;
-
           background: rgba(24, 43, 68, 0.8);
           color: #b8d8f7;
           cursor: pointer;
@@ -234,15 +224,11 @@ export default function Navbar({
           align-items: center;
           justify-content: center;
           gap: 9px;
-
           padding: 0 17px;
-
           border: 1px solid rgba(125, 164, 214, 0.19);
           border-radius: 13px;
-
           background: rgba(27, 44, 72, 0.85);
           color: #d2e3f8;
-
           font-size: 12px;
           font-weight: 750;
           white-space: nowrap;
@@ -262,12 +248,9 @@ export default function Navbar({
           display: flex;
           align-items: center;
           gap: 11px;
-
           padding: 5px 12px 5px 7px;
-
           border: 1px solid rgba(132, 172, 223, 0.17);
           border-radius: 16px;
-
           background: rgba(23, 40, 64, 0.8);
           color: #dceaff;
           cursor: pointer;
@@ -283,13 +266,10 @@ export default function Navbar({
           width: 42px;
           height: 42px;
           flex-shrink: 0;
-
           display: grid;
           place-items: center;
-
           overflow: hidden;
           border-radius: 12px;
-
           background: linear-gradient(145deg, #3d9ce9, #6656bc);
           color: #ffffff;
         }
@@ -329,6 +309,32 @@ export default function Navbar({
           flex-shrink: 0;
         }
 
+        .home-navbar .navbar-logout {
+          min-height: 48px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          padding: 0 17px;
+          border: 1px solid rgba(255, 112, 125, 0.25);
+          border-radius: 13px;
+          background: rgba(112, 37, 53, 0.22);
+          color: #ffabb5;
+          font-size: 12px;
+          font-weight: 800;
+          white-space: nowrap;
+          cursor: pointer;
+          transition: 0.25s ease;
+        }
+
+        .home-navbar .navbar-logout:hover {
+          color: #ffffff;
+          border-color: rgba(255, 112, 125, 0.65);
+          background: rgba(170, 48, 67, 0.35);
+          box-shadow: 0 0 18px rgba(255, 85, 105, 0.12);
+          transform: translateY(-1px);
+        }
+
         @media (max-width: 1050px) {
           .home-navbar {
             padding: 0 20px !important;
@@ -339,6 +345,10 @@ export default function Navbar({
           }
 
           .home-navbar .navbar-mode {
+            padding: 0 12px;
+          }
+
+          .home-navbar .navbar-logout {
             padding: 0 12px;
           }
         }
@@ -412,6 +422,17 @@ export default function Navbar({
           .home-navbar .navbar-profile-chevron {
             display: none;
           }
+
+          .home-navbar .navbar-logout {
+            width: 39px;
+            min-height: 39px;
+            padding: 0;
+            border-radius: 12px;
+          }
+
+          .home-navbar .navbar-logout span {
+            display: none;
+          }
         }
 
         @media (max-width: 380px) {
@@ -430,7 +451,6 @@ export default function Navbar({
       `}</style>
 
       <header className="home-navbar">
-        {/* LEFT: BRAND */}
         <div className="navbar-brand">
           <button
             type="button"
@@ -460,7 +480,6 @@ export default function Navbar({
           </div>
         </div>
 
-        {/* RIGHT: ACTIONS */}
         <div className="navbar-actions">
           <div className="navbar-mode">
             <span className="navbar-mode-indicator" />
@@ -519,6 +538,17 @@ export default function Navbar({
               size={15}
               className="navbar-profile-chevron"
             />
+          </button>
+
+          <button
+            type="button"
+            className="navbar-logout"
+            onClick={handleLogout}
+            aria-label="Logout"
+            title="Logout from HOMEGENIX"
+          >
+            <LogOut size={17} />
+            <span>Logout</span>
           </button>
         </div>
       </header>
